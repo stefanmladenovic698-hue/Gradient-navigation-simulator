@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Maven coordinates: uniquely identify this project/artifact. -->
+    <groupId>edu.navigation</groupId>
+    <artifactId>gradient-navigation-simulator</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <name>Gradient-Based Navigation Simulator</name>
+    <packaging>jar</packaging>
+
+    <properties>
+        <!-- 'release' (not source/target) also restricts the Java API to version 21. -->
+        <maven.compiler.release>21</maven.compiler.release>
+        <!-- Without an explicit encoding, builds depend on the OS default. -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Versions are centralised here so they are easy to bump together. -->
+        <javafx.version>21.0.5</javafx.version>
+        <junit.version>5.11.4</junit.version>
+        <main.class>app.Main</main.class>
+    </properties>
+
+    <dependencies>
+        <!-- JavaFX UI controls. Pulls in javafx-graphics and javafx-base transitively,
+             including the native libraries for the current operating system. -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+
+        <!-- JUnit 5 (API + engine). Test scope: never shipped with the application.
+             No tests exist yet; this is groundwork for later phases. -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Compiles src/main/java and src/test/java. Pinned: Maven's built-in default
+                 version is old and does not know about modern Java. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+
+            <!-- Runs JUnit 5 tests during 'mvn test'/'mvn package'. Version 3.x is
+                 required for the JUnit Platform. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+            </plugin>
+
+            <!-- Provides the 'javafx:run' goal: starts the app with the JavaFX modules
+                 placed on the module path, which a plain 'java -cp' launch cannot do. -->
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>${main.class}</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
